@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Dearest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================
+   CUSTOMIZE HERE
+   ============================================ */
+:root{
+  --her-name: "Saluja";           /* used only in comments/reference */
+}
+/* Password to unlock the site. Change YOURPASSWORD below (in the JS section). */
+/* Track title shown on the vinyl label. Add your own audio file named white-ferrari.mp3
+   into the same folder as this html file — the copyrighted track itself can't be embedded here. */
+
+/* ============================================
+   TOKENS — pink & white romantic palette
+   ============================================ */
+:root{
+  --bg-void: #fff3f6;              /* soft blush white page background */
+  --bg-plum: #ffe3ec;              /* blush pink section background */
+  --bg-plum-2: #ffd2e0;            /* deeper blush */
+  --gold: #e0708f;                 /* primary rose accent */
+  --gold-soft: #f2a0b8;            /* soft rose accent */
+  --rose: #ffc2d1;                 /* light pink */
+  --rose-deep: #c94f73;            /* deep rose */
+  --cream: #5a2c3d;                /* deep rose-brown text, for contrast on light bg */
+  --lavender: #a9748a;             /* muted mauve secondary text */
+  --line: rgba(90,44,61,0.14);
+  --shadow-deep: 0 30px 70px rgba(90,44,61,0.18);
+  --serif: 'Cormorant Garamond', serif;
+  --sans: 'Jost', sans-serif;
+  --mono: 'Space Mono', monospace;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background: var(--bg-void);
+  color: var(--cream);
+  font-family: var(--sans);
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* film grain atmosphere */
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  z-index: 500;
+  pointer-events:none;
+  opacity:0.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection{ background: var(--gold-soft); color: #fff; }
+
+/* focus visibility */
+button:focus-visible, input:focus-visible{
+  outline: 2px solid var(--rose-deep);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* ============================================
+   SHARED
+   ============================================ */
+.eyebrow{
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+  opacity:0.9;
+}
+h1,h2{ font-family: var(--serif); font-weight: 500; }
+
+/* ============================================
+   LOCK SCREEN — romantic
+   ============================================ */
+#lockScreen{
+  position:fixed; inset:0; z-index:100;
+  display:flex; align-items:center; justify-content:center;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(224,112,143,0.18), transparent 55%),
+    radial-gradient(ellipse at 75% 80%, rgba(255,182,201,0.22), transparent 55%),
+    linear-gradient(160deg, var(--bg-void), var(--bg-plum) 70%);
+  transition: opacity 0.9s ease, visibility 0.9s ease;
+  overflow:hidden;
+}
+#lockScreen.hide{ opacity:0; visibility:hidden; pointer-events:none; }
+
+/* floating hearts drifting up behind the lock card */
+.lock-hearts{
+  position:absolute; inset:0;
+  z-index:1;
+  pointer-events:none;
+  overflow:hidden;
+}
+.lock-heart{
+  position:absolute;
+  bottom:-10%;
+  font-size: 1.4rem;
+  color: var(--gold-soft);
+  opacity:0.55;
+  animation: floatHeart linear infinite;
+  filter: drop-shadow(0 2px 4px rgba(201,79,115,0.25));
+}
+.lock-heart:nth-child(1){ left:6%;  font-size:1.1rem; animation-duration:12s; animation-delay:0s;  }
+.lock-heart:nth-child(2){ left:18%; font-size:1.6rem; animation-duration:15s; animation-delay:2s;  color:var(--rose); }
+.lock-heart:nth-child(3){ left:30%; font-size:0.9rem; animation-duration:10s; animation-delay:1s;  }
+.lock-heart:nth-child(4){ left:45%; font-size:1.3rem; animation-duration:14s; animation-delay:4s;  color:var(--rose-deep); }
+.lock-heart:nth-child(5){ left:58%; font-size:1rem;   animation-duration:11s; animation-delay:3s;  }
+.lock-heart:nth-child(6){ left:70%; font-size:1.5rem; animation-duration:16s; animation-delay:0.5s;color:var(--rose); }
+.lock-heart:nth-child(7){ left:83%; font-size:1rem;   animation-duration:13s; animation-delay:5s;  }
+.lock-heart:nth-child(8){ left:92%; font-size:1.2rem; animation-duration:17s; animation-delay:2.5s;color:var(--rose-deep); }
+@keyframes floatHeart{
+  0%{ transform: translateY(0) rotate(0deg); opacity:0; }
+  10%{ opacity:0.6; }
+  90%{ opacity:0.4; }
+  100%{ transform: translateY(-115vh) rotate(18deg); opacity:0; }
+}
+
+.lock-card{
+  width:min(92vw, 400px);
+  text-align:center;
+  padding: 3rem 2.2rem;
+  position:relative;
+  z-index:2;
+  background: rgba(255,255,255,0.4);
+  border: 1px solid rgba(255,255,255,0.6);
+  border-radius: 22px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 25px 60px rgba(201,79,115,0.18);
+}
+.lock-mark{
+  width:56px;height:56px;margin:0 auto 1.6rem;
+  border:1px solid var(--rose);
+  background: radial-gradient(circle at 35% 30%, #fff, var(--rose) 120%);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow: 0 8px 20px rgba(201,79,115,0.25);
+  animation: heartbeat 2.6s ease-in-out infinite;
+}
+.lock-mark svg{ width:24px; height:24px; fill:var(--rose-deep); stroke:none; }
+@keyframes heartbeat{
+  0%,100%{ transform: scale(1); }
+  15%{ transform: scale(1.08); }
+  30%{ transform: scale(1); }
+  45%{ transform: scale(1.06); }
+  60%{ transform: scale(1); }
+}
+
+.lock-card h1{
+  font-size: clamp(1.9rem, 6vw, 2.5rem);
+  font-style:italic;
+  color: var(--rose-deep);
+  margin-bottom: 0.4rem;
+}
+.lock-sub{
+  font-size:0.85rem; letter-spacing:0.03em;
+  color: var(--lavender);
+  margin-bottom: 2.4rem;
+  font-style:italic;
+}
+.pw-row{
+  display:flex; gap:0.6rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.7rem;
+  margin-bottom: 1rem;
+  transition: border-color 0.3s;
+}
+.pw-row.shake{ animation: shake 0.45s; border-color: var(--rose-deep); }
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  20%{transform:translateX(-8px);}
+  40%{transform:translateX(7px);}
+  60%{transform:translateX(-5px);}
+  80%{transform:translateX(3px);}
+}
+#pwInput{
+  flex:1;
+  background:none; border:none; outline:none;
+  color: var(--cream);
+  font-family: var(--mono);
+  font-size:1rem;
+  letter-spacing: 0.35em;
+  text-align:center;
+}
+#pwInput::placeholder{ color: rgba(90,44,61,0.35); letter-spacing:0.1em; }
+
+#unlockBtn{
+  background:none;
+  border:1px solid var(--rose-deep);
+  color: var(--rose-deep);
+  font-family: var(--mono);
+  font-size:0.7rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  padding: 0.85rem 1.4rem;
+  border-radius: 999px;
+  cursor:pointer;
+  transition: background 0.3s, color 0.3s;
+}
+#unlockBtn:hover{ background: var(--rose-deep); color: #fff; }
+
+.pw-hint{
+  margin-top:1.3rem;
+  font-size:0.72rem;
+  color: rgba(169,116,138,0.85);
+  font-style:italic;
+}
+
+/* ============================================
+   YES / NO SCREEN
+   ============================================ */
+#askScreen{
+  position:fixed; inset:0; z-index:90;
+  display:flex; align-items:center; justify-content:center;
+  visibility:hidden; opacity:0;
+  background:
+    radial-gradient(ellipse at 60% 30%, rgba(224,112,143,0.20), transparent 55%),
+    linear-gradient(160deg, var(--bg-plum), var(--bg-void) 75%);
+  transition: opacity 0.9s ease, visibility 0.9s ease;
+  overflow:hidden;
+}
+#askScreen.show{ visibility:visible; opacity:1; }
+#askScreen.hide{ opacity:0; visibility:hidden; pointer-events:none; }
+
+.ask-inner{ text-align:center; padding: 2rem; }
+.ask-inner .eyebrow{ display:block; margin-bottom:1rem; }
+.ask-inner h1{
+  font-size: clamp(2rem, 7vw, 3.1rem);
+  font-style:italic;
+  max-width:640px;
+  line-height:1.25;
+  margin: 0 auto 2.8rem;
+  color: var(--rose-deep);
+}
+.ask-buttons{
+  display:flex; gap:1.4rem; justify-content:center; align-items:center;
+  flex-wrap:wrap;
+}
+#yesBtn, #noBtn{
+  font-family: var(--mono);
+  font-size:0.78rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  padding: 1rem 2.1rem;
+  border-radius: 999px;
+  cursor:pointer;
+  transition: transform 0.25s ease, background 0.25s, box-shadow 0.25s;
+}
+#yesBtn{
+  background: var(--gold);
+  border:1px solid var(--gold);
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(224,112,143,0.35);
+  animation: pulseYes 2.4s ease-in-out infinite;
+}
+#yesBtn:hover{ transform: scale(1.06); }
+@keyframes pulseYes{
+  0%,100%{ box-shadow: 0 10px 30px rgba(224,112,143,0.35); }
+  50%{ box-shadow: 0 10px 42px rgba(224,112,143,0.6); }
+}
+#noBtn{
+  background:none;
+  border:1px solid var(--line);
+  color: var(--lavender);
+  position:relative;
+}
+#noBtn.escaping{
+  position:fixed;
+}
+
+/* ============================================
+   MAIN CONTENT
+   ============================================ */
+#mainContent{
+  opacity:0;
+  transition: opacity 1.2s ease;
+}
+#mainContent.reveal{ opacity:1; }
+
+section{
+  position:relative;
+  padding: clamp(4rem,10vw,7rem) 1.5rem;
+  display:flex; flex-direction:column; align-items:center;
+}
+
+/* ---------- VINYL SECTION ---------- */
+#vinylSection{
+  min-height:100vh;
+  justify-content:center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(224,112,143,0.12), transparent 60%),
+    var(--bg-void);
+  text-align:center;
+}
+.vinyl-eyebrow{ margin-bottom:0.6rem; }
+#vinylSection h1{
+  font-size: clamp(1.8rem,5vw,2.6rem);
+  font-style:italic;
+  margin-bottom: 3rem;
+  color: var(--rose-deep);
+}
+
+.player-rig{
+  position:relative;
+  width:min(86vw, 380px);
+  aspect-ratio:1;
+  display:flex; align-items:center; justify-content:center;
+}
+.turntable-base{
+  position:absolute; inset:0;
+  border-radius:16px;
+  background: linear-gradient(155deg, #ffd7e3, #ffb9cd);
+  box-shadow: var(--shadow-deep), inset 0 0 0 1px rgba(255,255,255,0.6);
+}
+.record{
+  position:relative;
+  width:78%; height:78%;
+  border-radius:50%;
+  background:
+    repeating-radial-gradient(circle at center, #171018 0, #171018 2px, #241820 3px, #241820 4px);
+  box-shadow: 0 15px 40px rgba(90,44,61,0.45);
+  display:flex; align-items:center; justify-content:center;
+  animation: spin 9s linear infinite;
+  animation-play-state: paused;
+  cursor:pointer;
+}
+.record.playing{ animation-play-state: running; }
+@keyframes spin{ to{ transform: rotate(360deg); } }
+.record-label{
+  width:36%; height:36%;
+  border-radius:50%;
+  background: radial-gradient(circle at 35% 30%, var(--gold-soft), var(--gold) 65%, #9c3457);
+  display:flex; align-items:center; justify-content:center;
+  flex-direction:column;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+}
+.record-label span{
+  font-family: var(--mono);
+  font-size:0.5rem;
+  color:#fff3f6;
+  letter-spacing:0.05em;
+  text-align:center;
+  line-height:1.3;
+  padding: 0 8px;
+}
+.record::after{
+  content:"";
+  position:absolute;
+  width:6px;height:6px;border-radius:50%;
+  background:#100c17;
+}
+
+.tonearm{
+  position:absolute;
+  top:-6%; right:2%;
+  width:42%;
+  height:42%;
+  transform-origin: 90% 10%;
+  transform: rotate(-28deg);
+  transition: transform 0.6s cubic-bezier(.4,1.4,.6,1);
+  pointer-events:none;
+}
+.tonearm.playing{ transform: rotate(-4deg); }
+.tonearm svg{ width:100%; height:100%; overflow:visible; }
+
+.player-controls{
+  margin-top: 2.6rem;
+  display:flex; align-items:center; gap:1rem;
+}
+#playToggle{
+  width:52px; height:52px;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  background:none;
+  color: var(--rose-deep);
+  cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  transition: background 0.3s, color 0.3s;
+}
+#playToggle:hover{ background: var(--gold); color: #fff; }
+#playToggle svg{ width:18px; height:18px; }
+
+.track-info{ text-align:left; }
+.track-title{ font-family: var(--serif); font-style:italic; font-size:1.15rem; color:var(--cream); }
+.track-artist{ font-family: var(--mono); font-size:0.68rem; letter-spacing:0.12em; color: var(--lavender); text-transform:uppercase; margin-top:2px; }
+
+.player-note{
+  margin-top:1.8rem;
+  max-width:360px;
+  font-size:0.78rem;
+  color: rgba(169,116,138,0.9);
+  font-style:italic;
+  line-height:1.5;
+}
+.scroll-cue{
+  margin-top:3.4rem;
+  font-family: var(--mono);
+  font-size:0.65rem;
+  letter-spacing:0.2em;
+  color: var(--lavender);
+  text-transform:uppercase;
+  animation: floatY 2.4s ease-in-out infinite;
+}
+@keyframes floatY{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(6px);} }
+
+/* ---------- TULIP SECTION ---------- */
+#tulipSection{
+  background: linear-gradient(180deg, var(--bg-void), var(--bg-plum));
+  min-height:100vh;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+}
+#tulipSection h2{
+  font-size: clamp(1.7rem,5vw,2.4rem);
+  font-style:italic;
+  margin: 0.6rem 0 3rem;
+  max-width:520px;
+  color: var(--rose-deep);
+  position:relative;
+  z-index:2;
+}
+#tulipSection .eyebrow{ position:relative; z-index:2; }
+.bouquet-wrap{
+  width:min(88vw,460px);
+  position:relative;
+  z-index:2;
+}
+.bouquet-wrap svg{ width:100%; height:auto; filter: drop-shadow(0 20px 30px rgba(90,44,61,0.18)); }
+.tulip-cue{
+  margin-top:1.6rem;
+  font-size:0.82rem;
+  color: var(--lavender);
+  font-style:italic;
+  position:relative;
+  z-index:2;
+}
+
+/* tulips bursting across the whole section */
+.tulip-burst{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  overflow:hidden;
+}
+.burst-tulip{
+  position:absolute;
+  opacity:0;
+  transform: translateY(30px) scale(0.7);
+  transition: opacity 1s ease, transform 1s cubic-bezier(.34,1.56,.64,1);
+  transition-delay: var(--d, 0s);
+}
+.tulip-burst.active .burst-tulip{
+  opacity: var(--o, 0.9);
+  transform: translateY(0) scale(var(--s, 1));
+}
+.tulip-sway{
+  display:block;
+  animation: sway 6s ease-in-out infinite;
+  animation-delay: var(--sd, 0s);
+  transform-origin: 50% 90%;
+}
+@keyframes sway{
+  0%,100%{ transform: rotate(calc(var(--r, 0deg) - 5deg)); }
+  50%{ transform: rotate(calc(var(--r, 0deg) + 5deg)); }
+}
+
+/* ---------- MEMORIES SECTION ---------- */
+#memoriesSection{
+  background: var(--bg-plum);
+  min-height:100vh;
+  align-items:center;
+}
+#memoriesSection h2{
+  font-size: clamp(1.7rem,5vw,2.4rem);
+  font-style:italic;
+  margin-bottom:0.6rem;
+  color: var(--rose-deep);
+}
+.memories-sub{
+  color:var(--lavender);
+  font-size:0.85rem;
+  margin-bottom: 3.2rem;
+  text-align:center;
+  font-style:italic;
+}
+.polaroid-grid{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 2rem 1.8rem;
+  max-width: 980px;
+  width:100%;
+}
+@media (max-width: 760px){
+  .polaroid-grid{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 480px){
+  .polaroid-grid{ grid-template-columns: 1fr; max-width:320px; }
+}
+.polaroid{
+  background: #fff;
+  padding: 0.7rem 0.7rem 1.1rem;
+  border-radius: 3px;
+  box-shadow: 0 14px 30px rgba(90,44,61,0.22);
+  transform: rotate(var(--rot,0deg));
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  cursor:default;
+}
+.polaroid:nth-child(1){ --rot:-4deg; }
+.polaroid:nth-child(2){ --rot:3deg; }
+.polaroid:nth-child(3){ --rot:-2deg; }
+.polaroid:nth-child(4){ --rot:4deg; }
+.polaroid:nth-child(5){ --rot:-3deg; }
+.polaroid:nth-child(6){ --rot:2deg; }
+.polaroid:hover{
+  transform: rotate(0deg) translateY(-8px) scale(1.03);
+  box-shadow: 0 22px 40px rgba(90,44,61,0.3);
+  z-index:2;
+}
+.polaroid-photo{
+  width:100%;
+  aspect-ratio: 1/1.02;
+  border-radius:2px;
+  overflow:hidden;
+  background: linear-gradient(140deg, var(--rose) 0%, var(--gold-soft) 100%);
+  display:flex; align-items:center; justify-content:center;
+}
+.polaroid-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+.polaroid-photo .ph-fallback{
+  font-family: var(--serif);
+  font-style:italic;
+  color: rgba(90,44,61,0.6);
+  font-size:0.8rem;
+  text-align:center;
+  padding: 0 10%;
+}
+.polaroid-caption{
+  font-family: var(--serif);
+  font-style:italic;
+  color: #5a2338;
+  text-align:center;
+  font-size:0.95rem;
+  margin-top: 0.75rem;
+  line-height:1.3;
+}
+
+/* ---------- LETTER SECTION ---------- */
+#letterSection{
+  background: linear-gradient(180deg, var(--bg-plum), var(--bg-void) 60%);
+  min-height:100vh;
+  justify-content:center;
+}
+.letter-eyebrow{ margin-bottom:1.4rem; }
+.letter-paper{
+  width:min(92vw,620px);
+  background: linear-gradient(180deg, #fff8fa, #ffeaf1);
+  color:#4a2233;
+  border-radius: 2px;
+  padding: clamp(2.2rem,6vw,3.6rem) clamp(1.8rem,6vw,3.4rem);
+  box-shadow: var(--shadow-deep);
+  position:relative;
+}
+.letter-paper::before{
+  content:"";
+  position:absolute; inset:0;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 38px, rgba(90,35,51,0.06) 39px);
+  border-radius:2px;
+  pointer-events:none;
+}
+.letter-greeting{
+  font-family: var(--serif);
+  font-style:italic;
+  font-size: clamp(1.5rem,4vw,1.9rem);
+  margin-bottom: 1.4rem;
+  color: var(--rose-deep);
+}
+.letter-body{
+  font-family: var(--serif);
+  font-size: clamp(1.05rem,2.6vw,1.25rem);
+  line-height: 1.85;
+  margin-bottom: 1.6rem;
+}
+.letter-sign{
+  font-family: var(--serif);
+  font-style:italic;
+  font-size:1.2rem;
+  text-align:right;
+  margin-top: 2rem;
+  color: var(--rose-deep);
+}
+.footer-note{
+  margin-top: 3rem;
+  text-align:center;
+  font-size:0.7rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color: var(--lavender);
+  font-family: var(--mono);
+}
+</style>
+</head>
+<body>
+
+<!-- ============ LOCK SCREEN ============ -->
+<div id="lockScreen">
+  <div class="lock-hearts" aria-hidden="true">
+    <span class="lock-heart">♥</span>
+    <span class="lock-heart">♥</span>
+    <span class="lock-heart">♥</span>
+    <span class="lock-heart">♥</span>
+    <span class="lock-heart">♥</span>
+    <span class="lock-heart">♥</span>
+    <span class="lock-heart">♥</span>
+    <span class="lock-heart">♥</span>
+  </div>
+  <div class="lock-card">
+    <div class="lock-mark">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 20.5c-.3 0-.6-.1-.8-.3C6.9 16.7 3.5 13.6 3.5 9.9 3.5 7.4 5.4 5.5 7.8 5.5c1.4 0 2.7.7 3.5 1.8.8-1.1 2.1-1.8 3.5-1.8 2.4 0 4.3 1.9 4.3 4.4 0 3.7-3.4 6.8-7.7 10.3-.2.2-.5.3-.8.3z"/>
+      </svg>
+    </div>
+    <h1>Happy Birthday Salu</h1>
+    <p class="lock-sub">A digital gift that will never be kept in a drawer. A gift that will never get old even when our bones will fall apart. It will always remain in your phone where ever life takes us. Open this in the day you miss us the most.धेरै माया  </p>
+    <div class="pw-row" id="pwRow">
+      <input id="pwInput" type="password" placeholder="password" autocomplete="off">
+      <button id="unlockBtn">Unlock</button>
+    </div>
+    <p class="pw-hint">The day you were born is my favourite day</p>
+  </div>
+</div>
+
+<!-- ============ YES / NO SCREEN ============ -->
+<div id="askScreen">
+  <div class="ask-inner">
+    <span class="eyebrow">Happy Birthday माया</span>
+    <h1>A tribute to our long distance Love<br>Want to move forward?</h1>
+    <div class="ask-buttons">
+      <button id="yesBtn">Yes, obviously</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MAIN CONTENT ============ -->
+<div id="mainContent">
+
+  <!-- VINYL PLAYER -->
+  <section id="vinylSection">
+    <span class="eyebrow vinyl-eyebrow">The song that reminds me of you</span>
+    <h1>You Will Forever Be My White Ferrari</h1>
+     <div class="player-rig">
+      <div class="turntable-base"></div>
+      <div class="record" id="record">
+        <div class="record-label">
+          <span>WHITE<br>FERRARI</span>
+        </div>
+      </div>
+      <div class="tonearm" id="tonearm">
+        <svg viewBox="0 0 100 100">
+          <circle cx="88" cy="12" r="7" fill="#3a2130" stroke="var(--gold-soft)" stroke-width="1.5"/>
+          <line x1="88" y1="12" x2="22" y2="82" stroke="var(--gold-soft)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="22" cy="82" r="3" fill="var(--gold-soft)"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="player-controls">
+      <button id="playToggle" aria-label="Play or pause music">
+        <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="pauseIcon" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+      </button>
+      <div class="track-info">
+        <div class="track-title">White Ferrari</div>
+        <div class="track-artist">Frank Ocean</div>
+      </div>
+    </div>
+
+    <p class="player-note">You are so special that a single song could never describe you. You're my White Ferrari my pure, innocent & exhilarating love, growing as fast as a speed of ferrari. You are My Moon River reminding me the beauty of a moon hovering above a river in a starry night, My Yellow reminding me of hope and devotion, you're the brightness in my dark life, My There is a light that never goes out describing I would rather be happy taking my last breathe beside you, My Yo Hawalai describing my eyes only crave you even in my dreams and where ever life takes me I would come to you like a wind that nothing could ever stop and come between us i would find a way back to you in any circumstances And unfortunately at the moment my Katai Uslai🥀. Every song describe the love I carry for you💕</p>
+    <div class="scroll-cue">scroll ↓</div>
+
+    <!-- Add your own audio file named white-ferrari.mp3 in this same folder -->
+    <audio id="bgMusic" loop preload="none">
+      <source src="whiteferrari.mp3" type="audio/mpeg">
+    </audio>
+  </section>
+
+  <!-- TULIPS -->
+  <section id="tulipSection">
+    <div class="tulip-burst" id="tulipBurst"></div>
+
+    <span class="eyebrow">You deserve flowers on an ordinary tuesday too</span>
+    <h2>A beautiful flower<br>for my beautiful lady</h2>
+    <div class="bouquet-wrap">
+      <svg viewBox="0 0 460 420" xmlns="http://www.w3.org/2000/svg">
+        <!-- wrapping paper -->
+        <path d="M230 420 L110 240 L350 240 Z" fill="#ffffff" opacity="0.7"/>
+        <path d="M230 420 L140 250 L320 250 Z" fill="#ffe3ec" opacity="0.8"/>
+
+        <!-- stems -->
+        <g stroke="#7fa06b" stroke-width="4" fill="none" stroke-linecap="round">
+          <path d="M230 400 C226 330 200 300 178 250"/>
+          <path d="M230 400 C232 320 245 290 258 245"/>
+          <path d="M230 400 C220 330 175 300 140 258"/>
+          <path d="M230 400 C240 330 288 295 320 258"/>
+          <path d="M230 400 C224 320 218 280 214 235"/>
+        </g>
+
+        <!-- leaves -->
+        <path d="M195 320 C170 310 160 290 165 270 C185 280 198 298 195 320Z" fill="#8fb377"/>
+        <path d="M268 310 C295 298 305 278 298 258 C278 270 264 290 268 310Z" fill="#7fa06b"/>
+
+        <!-- tulip flowers: 5 realistic layered heads, pink & white palette -->
+        <g id="tulip1">
+          <path d="M178 254 C158 250 148 230 152 210 C154 194 164 178 178 168 C192 178 202 194 204 210 C208 230 198 250 178 254Z" fill="#c94f73"/>
+          <path d="M178 248 C162 244 154 228 157 212 C159 199 167 186 178 178 C189 186 197 199 199 212 C202 228 194 244 178 248Z" fill="#e0708f"/>
+          <path d="M178 242 C166 238 160 226 162 214 C164 204 170 194 178 188 C186 194 192 204 194 214 C196 226 190 238 178 242Z" fill="#f4b8c8"/>
+        </g>
+        <g id="tulip2" transform="translate(80,-3)">
+          <path d="M178 254 C158 250 148 230 152 210 C154 194 164 178 178 168 C192 178 202 194 204 210 C208 230 198 250 178 254Z" fill="#ffffff"/>
+          <path d="M178 248 C162 244 154 228 157 212 C159 199 167 186 178 178 C189 186 197 199 199 212 C202 228 194 244 178 248Z" fill="#ffeaf1"/>
+          <path d="M178 242 C166 238 160 226 162 214 C164 204 170 194 178 188 C186 194 192 204 194 214 C196 226 190 238 178 242Z" fill="#ffd6e3"/>
+        </g>
+        <g id="tulip3" transform="translate(-38,8)">
+          <path d="M178 254 C158 250 148 230 152 210 C154 194 164 178 178 168 C192 178 202 194 204 210 C208 230 198 250 178 254Z" fill="#e88aa3"/>
+          <path d="M178 248 C162 244 154 228 157 212 C159 199 167 186 178 178 C189 186 197 199 199 212 C202 228 194 244 178 248Z" fill="#f4b8c8"/>
+          <path d="M178 242 C166 238 160 226 162 214 C164 204 170 194 178 188 C186 194 192 204 194 214 C196 226 190 238 178 242Z" fill="#ffe0ea"/>
+        </g>
+        <g id="tulip4" transform="translate(142,10)">
+          <path d="M178 254 C158 250 148 230 152 210 C154 194 164 178 178 168 C192 178 202 194 204 210 C208 230 198 250 178 254Z" fill="#b83b5e"/>
+          <path d="M178 248 C162 244 154 228 157 212 C159 199 167 186 178 178 C189 186 197 199 199 212 C202 228 194 244 178 248Z" fill="#c94f73"/>
+          <path d="M178 242 C166 238 160 226 162 214 C164 204 170 194 178 188 C186 194 192 204 194 214 C196 226 190 238 178 242Z" fill="#e0708f"/>
+        </g>
+        <g id="tulip5" transform="translate(36,-30)">
+          <path d="M178 254 C158 250 148 230 152 210 C154 194 164 178 178 168 C192 178 202 194 204 210 C208 230 198 250 178 254Z" fill="#ffd6e3"/>
+          <path d="M178 248 C162 244 154 228 157 212 C159 199 167 186 178 178 C189 186 197 199 199 212 C202 228 194 244 178 248Z" fill="#fff0f4"/>
+          <path d="M178 242 C166 238 160 226 162 214 C164 204 170 194 178 188 C186 194 192 204 194 214 C196 226 190 238 178 242Z" fill="#ffffff"/>
+        </g>
+      </svg>
+    </div>
+    <p class="tulip-cue">(Pink Tulips because I care for you still & I will forever, That was my part of the deal)</p>
+  </section>
+
+  <!-- MEMORIES -->
+  <section id="memoriesSection">
+    <span class="eyebrow"></span>
+    <h2>Memories</h2>
+    <p class="memories-sub">You would be the the memory I hold on to when everything else fade into nothingness. You're the only one who would own my last 7 minutes of memories after my last breathe.</p>
+
+    <div class="polaroid-grid">
+      <!-- Replace each <img src="..."> below with your real photos.
+           If no src is given, a soft placeholder is shown instead. -->
+      <div class="polaroid">
+        <div class="polaroid-photo"><img src="2.jpg" alt=""></div>
+        <div class="polaroid-caption">The day we first met eachother </div>
+      </div>
+      <div class="polaroid">
+        <div class="polaroid-photo"><img src="salu4.jpg" alt=""></div>
+        <div class="polaroid-caption">Our First Road Trip(the trip of my dreams)</div>
+      </div>
+      <div class="polaroid">
+        <div class="polaroid-photo"><img src="salu.jpg" alt=""></div>
+        <div class="polaroid-caption">My favourite Picture of us</div>
+      </div>
+      <div class="polaroid">
+        <div class="polaroid-photo"><img src="5.jpg" alt=""></div>
+        <div class="polaroid-caption"> The family of my dreams (A family photo I'd put in the front door of our home)</div>
+      </div>
+      <div class="polaroid">
+        <div class="polaroid-photo"><img src="1.jpg" alt=""></div>
+        <div class="polaroid-caption">The first time you laughed at my terrible joke</div>
+      </div>
+      <div class="polaroid">
+        <div class="polaroid-photo"><img src="3.jpg" alt=""></div>
+        <div class="polaroid-caption">us, still choosing each other</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LETTER -->
+  <section id="letterSection">
+    <span class="eyebrow letter-eyebrow">one last thing</span>
+    <div class="letter-paper">
+      <div class="letter-greeting">Happy birthday, Saluja.</div>
+      <div class="letter-body">
+        I wanted to give you something that couldn't get lost in a drawer or forgotten in a closet.
+        So instead, here's a little world with your name on the lock, a record that's ours,
+        flowers that won't die, and small moments I'd never want to stop remembering.
+        <br><br>
+        Another year of your beautiful life. Yet too close not to be together, but yet too far to be. On your special day, I just want to remind you how much you mean to me. Thank you for everything you've done for me. May this year bring you all the endless happiness you deserve!
+        <br><br>
+        Happy Birthday Salu. I hope someday, at a random moment, you will feel even a fraction of the immense love and warmth I carried for you. You are my everything. When I look at you, I don't just see the person I love at present, but sometimes I see a cute 16 year old talking to me like I was the only one she choose, her only priority. Every single memory of you from the day that I met you is imprinted in my mind. My first thought of the day and my last thought before bed. You are in every happy memory I have, every dream, and every beat of my heart. You are my only future. You are my Laila!
+      <br><br>
+	Somedays I drown in guilt thinking of how disgusting of a person I was, and I am till date regretting my mistakes that led us to this situation. Somedays I just wish if only I had a time machine to rewind time to be with you, to correct all of my mistakes. But well! Too good to be true, we aren't in a fictional set of a movie, we're going through life. The only thing I could ask you is for a forgiveness for hurting you the most while you loved me the most. I can't change the past but I have changed myself only for you. You were the one who taught me how the real world works I owe you for the man you've made me. You're not the same as before neither am I. I lost the old you but the new me and old you would be a perfect match, a perfect couple. I am sorry for the way I behaved I am sorry for the things I've said to you I am sorry for misbehaving   I am really very sorry for the hurt you had to bear because of me. I wish for your best. I will always love you. Always by your side. Lots of love."
+      </div>
+      <div class="letter-sign">— yours, Samick</div>
+    </div>
+    <div class="footer-note">made with a little too much love</div>
+  </section>
+
+</div>
+
+<script>
+/* ============================================
+   CONFIG — change these two lines
+   ============================================ */
+const SITE_PASSWORD = "050803"; // <-- set your own password here (case-sensitive)
+
+/* ============================================
+   LOCK SCREEN LOGIC
+   ============================================ */
+const lockScreen = document.getElementById('lockScreen');
+const askScreen = document.getElementById('askScreen');
+const pwInput = document.getElementById('pwInput');
+const pwRow = document.getElementById('pwRow');
+const unlockBtn = document.getElementById('unlockBtn');
+
+function tryUnlock(){
+  const val = pwInput.value.trim();
+  if(val.toLowerCase() === SITE_PASSWORD.toLowerCase()){
+    lockScreen.classList.add('hide');
+    setTimeout(()=>{ askScreen.classList.add('show'); }, 400);
+  } else {
+    pwRow.classList.remove('shake');
+    void pwRow.offsetWidth; // restart animation
+    pwRow.classList.add('shake');
+  }
+}
+unlockBtn.addEventListener('click', tryUnlock);
+pwInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') tryUnlock(); });
+
+/* ============================================
+   YES / NO LOGIC
+   ============================================ */
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const mainContent = document.getElementById('mainContent');
+
+yesBtn.addEventListener('click', ()=>{
+  askScreen.classList.add('hide');
+  askScreen.classList.remove('show');
+  setTimeout(()=>{
+    mainContent.classList.add('reveal');
+    document.getElementById('vinylSection').scrollIntoView({behavior:'smooth'});
+  }, 500);
+});
+
+function dodgeNo(){
+  const rect = noBtn.getBoundingClientRect();
+  const maxX = window.innerWidth - rect.width - 24;
+  const maxY = window.innerHeight - rect.height - 24;
+  const newX = Math.max(24, Math.random() * maxX);
+  const newY = Math.max(24, Math.random() * maxY);
+  noBtn.classList.add('escaping');
+  noBtn.style.left = newX + 'px';
+  noBtn.style.top = newY + 'px';
+}
+noBtn.addEventListener('mouseenter', dodgeNo);
+noBtn.addEventListener('touchstart', (e)=>{ e.preventDefault(); dodgeNo(); }, {passive:false});
+noBtn.addEventListener('click', (e)=>{ e.preventDefault(); dodgeNo(); });
+
+/* ============================================
+   VINYL PLAYER LOGIC
+   ============================================ */
+const record = document.getElementById('record');
+const tonearm = document.getElementById('tonearm');
+const bgMusic = document.getElementById('bgMusic');
+const playToggle = document.getElementById('playToggle');
+const playIcon = document.getElementById('playIcon');
+const pauseIcon = document.getElementById('pauseIcon');
+let isPlaying = false;
+
+function setPlaying(state){
+  isPlaying = state;
+  record.classList.toggle('playing', state);
+  tonearm.classList.toggle('playing', state);
+  playIcon.style.display = state ? 'none' : 'block';
+  pauseIcon.style.display = state ? 'block' : 'none';
+  if(state){
+    bgMusic.play().catch(()=>{ /* file missing or blocked until interaction */ });
+  } else {
+    bgMusic.pause();
+  }
+}
+record.addEventListener('click', ()=> setPlaying(!isPlaying));
+playToggle.addEventListener('click', ()=> setPlaying(!isPlaying));
+
+/* ============================================
+   TULIP BURST — realistic tulips scattered across the section
+   ============================================ */
+(function(){
+  const burstContainer = document.getElementById('tulipBurst');
+  if(!burstContainer) return;
+
+  // color trios: [dark outer petal, mid petal, light inner petal]
+  const palettes = [
+    ['#c94f73', '#e0708f', '#f4b8c8'],   // rose
+    ['#b83b5e', '#c94f73', '#e0708f'],   // deep rose
+    ['#ffffff', '#ffeaf1', '#ffd6e3'],   // white
+    ['#e88aa3', '#f4b8c8', '#ffe0ea'],   // blush
+    ['#ffd6e3', '#fff0f4', '#ffffff']    // pale pink
+  ];
+
+  function tulipSVG(dark, mid, light){
+    return '<svg viewBox="0 0 60 100" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:100%;">' +
+      '<path d="M30 60 C26 78 24 90 21 100" stroke="#7fa06b" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+      '<path d="M22 78 C12 76 6 68 9 60 C18 63 23 70 22 78Z" fill="#8fb377"/>' +
+      '<path d="M30 62 C14 62 6 46 10 30 C12 20 18 10 30 2 C42 10 48 20 50 30 C54 46 46 62 30 62Z" fill="' + dark + '"/>' +
+      '<path d="M30 56 C18 56 12 44 15 32 C17 24 21 16 30 10 C39 16 43 24 45 32 C48 44 42 56 30 56Z" fill="' + mid + '"/>' +
+      '<path d="M30 50 C22 50 18 41 20 33 C21 27 24 21 30 17 C36 21 39 27 40 33 C42 41 38 50 30 50Z" fill="' + light + '"/>' +
+    '</svg>';
+  }
+
+  const COUNT = 18;
+  for(let i = 0; i < COUNT; i++){
+    const el = document.createElement('div');
+    el.className = 'burst-tulip';
+
+    const left = Math.random() * 96;               // %
+    const top = Math.random() * 90;                 // %
+    const size = 34 + Math.random() * 46;            // px width
+    const rot = (Math.random() * 40) - 20;            // deg
+    const delay = (Math.random() * 1.1).toFixed(2);   // s
+    const swayDelay = (Math.random() * 4).toFixed(2); // s
+    const scale = (0.9 + Math.random() * 0.5).toFixed(2);
+    const opacity = (0.55 + Math.random() * 0.4).toFixed(2);
+    const palette = palettes[Math.floor(Math.random() * palettes.length)];
+
+    el.style.left = left + '%';
+    el.style.top = top + '%';
+    el.style.width = size + 'px';
+    el.style.setProperty('--d', delay + 's');
+    el.style.setProperty('--s', scale);
+    el.style.setProperty('--o', opacity);
+
+    const swayWrap = document.createElement('div');
+    swayWrap.className = 'tulip-sway';
+    swayWrap.style.setProperty('--r', rot + 'deg');
+    swayWrap.style.setProperty('--sd', swayDelay + 's');
+    swayWrap.innerHTML = tulipSVG(palette[0], palette[1], palette[2]);
+
+    el.appendChild(swayWrap);
+    burstContainer.appendChild(el);
+  }
+
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        burstContainer.classList.add('active');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  observer.observe(document.getElementById('tulipSection'));
+})();
+</script>
+
+</body>
+</html>
